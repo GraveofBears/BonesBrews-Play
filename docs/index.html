@@ -66,6 +66,9 @@
       showBanner: function (msg, type) { if (type === "error") showError(msg); else console.log(msg); },
     };
     var unityInstance = null;
+    // This Unity's touch handling breaks in browsers with WebAssembly promise integration (Chrome, Edge): the first tap
+    // stopped the game with "trying to suspend without WebAssembly.promising". Hiding it makes Unity use its fallback.
+    try { WebAssembly.promising = undefined; WebAssembly.Suspending = undefined; } catch (e) { }
     var script = document.createElement("script");
     script.src = buildUrl + "/Web.loader.js";
     script.onload = function () {
